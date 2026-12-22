@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Income &amp; Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <strong>₹ Income &amp; Expense Tracker</strong>
+    <button id="themeToggle" type="button">Dark mode</button>
+  </nav>
+
+  <main>
+    <section class="cards" aria-label="Summary" aria-live="polite">
+      <article class="card balance"><h2>Current Balance</h2><p id="balance">₹0.00</p></article>
+      <article class="card income"><h2>Total Income</h2><p id="totalIncome">₹0.00</p></article>
+      <article class="card expense"><h2>Total Expenses</h2><p id="totalExpense">₹0.00</p></article>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Add Transaction</h2>
+        <form id="form" novalidate>
+          <label for="description">Description</label>
+          <input id="description" type="text" maxlength="60">
+          <label for="amount">Amount (₹)</label>
+          <input id="amount" type="number" min="0.01" step="0.01">
+          <label for="type">Type</label>
+          <select id="type">
+            <option value="">Select type</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">Select category</option>
+            <option>Salary</option><option>Food</option><option>Travel</option>
+            <option>Shopping</option><option>Bills</option><option>Education</option>
+            <option>Other</option>
+          </select>
+          <label for="date">Date</label>
+          <input id="date" type="date">
+          <p id="error" class="error" role="alert"></p>
+          <button type="submit" class="primary">Add Transaction</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="heading">
+          <h2>Transaction History</h2>
+          <button id="exportBtn" type="button">Export CSV</button>
+        </div>
+        <div id="empty" class="empty">
+          <span aria-hidden="true">🧾</span>
+          <p>No transactions yet. Add your first one using the form.</p>
+        </div>
+        <ul id="list"></ul>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Expenses by Category</h2>
+      <div id="chart"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
